@@ -1,0 +1,61 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Sản phẩm</h1>
+    <p>{{ filteredProducts().length }} sản phẩm</p>
+  </div>
+</div>
+
+<div class="container products-page">
+  <aside class="sidebar">
+    <h3>Danh mục</h3>
+    <ul class="category-list">
+      <li>
+        <button
+          [class.active]="selectedCategory() === 'all'"
+          (click)="selectCategory('all')"
+        >
+          Tất cả
+        </button>
+      </li>
+      @for (cat of categories; track cat) {
+        <li>
+          <button
+            [class.active]="selectedCategory() === cat"
+            (click)="selectCategory(cat)"
+          >
+            {{ categoryLabels[cat] }}
+          </button>
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <main class="products-main">
+    <div class="toolbar">
+      @if (searchQuery()) {
+        <span class="search-tag">Kết quả: "{{ searchQuery() }}"</span>
+      }
+      <select (change)="onSortChange($event)" aria-label="Sắp xếp">
+        <option value="default">Mặc định</option>
+        <option value="price-asc">Giá: Thấp → Cao</option>
+        <option value="price-desc">Giá: Cao → Thấp</option>
+        <option value="rating">Đánh giá cao nhất</option>
+      </select>
+    </div>
+
+    @if (filteredProducts().length === 0) {
+      <div class="empty">
+        <span>🔍</span>
+        <h3>Không tìm thấy sản phẩm</h3>
+        <p>Thử tìm kiếm với từ khóa khác hoặc chọn danh mục khác.</p>
+        <a routerLink="/san-pham" class="btn btn--primary" (click)="selectCategory('all')">Xem tất cả</a>
+      </div>
+    } @else {
+      <div class="product-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    }
+  </main>
+</div>

@@ -1,0 +1,18 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read: if false;
+      allow create: if request.resource.data.keys().hasAll(['items', 'total', 'status', 'createdAt'])
+        && request.resource.data.total is number
+        && request.resource.data.status == 'pending';
+      allow update, delete: if false;
+    }
+  }
+}
