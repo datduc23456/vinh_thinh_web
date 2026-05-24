@@ -196,19 +196,125 @@
   margin-bottom: 0.75rem;
 }
 
+.checkout-form {
+  margin-bottom: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+
+  h4 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.3rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-family: inherit;
+
+      &:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+  }
+}
+
+.checkout-form__error {
+  margin-bottom: 0.85rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 900px) {
   .cart-layout {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart-page h1 {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .empty-cart {
+    padding: 2.5rem 1.25rem;
+
+    span {
+      font-size: 3rem;
+    }
   }
 
   .cart-item {
-    grid-template-columns: 80px 1fr;
-    grid-template-rows: auto auto;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding: 1rem;
+    padding-top: 2.5rem;
+    align-items: flex-start;
+  }
 
-    .cart-item__qty,
-    .cart-item__total,
-    .cart-item__remove {
-      grid-column: 2;
+  .cart-item__image {
+    flex: 0 0 72px;
+
+    img {
+      width: 72px;
+      height: 54px;
     }
+  }
+
+  .cart-item__info {
+    flex: 1;
+    min-width: calc(100% - 72px - 2.5rem);
+  }
+
+  .cart-item__qty {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .cart-item__total {
+    order: 4;
+    min-width: auto;
+    text-align: left;
+    font-size: 1rem;
+  }
+
+  .cart-item__remove {
+    order: 2;
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
   }
 }

@@ -1,10 +1,13 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
+  addDoc,
   collection,
   collectionData,
+  deleteDoc,
   doc,
   Firestore,
+  setDoc,
   updateDoc,
 } from '@angular/fire/firestore';
 import { map, catchError, of } from 'rxjs';
@@ -72,5 +75,51 @@ export class ProductService {
       image: imageUrl,
       imagePath,
     });
+  }
+
+  async createProduct(data: Omit<Product, 'id'>, id?: string): Promise<string> {
+    if (!isFirebaseConfigured()) {
+      throw new Error('Chưa cấu hình Firebase');
+    }
+    const payload = this.toFirestorePayload(data);
+    if (id?.trim()) {
+      await setDoc(doc(this.firestore, 'products', id.trim()), payload);
+      return id.trim();
+    }
+    const ref = await addDoc(collection(this.firestore, 'products'), payload);
+    return ref.id;
+  }
+
+  async updateProduct(id: string, data: Omit<Product, 'id'>): Promise<void> {
+    if (!isFirebaseConfigured()) {
+      throw new Error('Chưa cấu hình Firebase');
+    }
+    await updateDoc(doc(this.firestore, 'products', id), this.toFirestorePayload(data));
+  }
+
+  async deleteProduct(id: string): Promise<void> {
+    if (!isFirebaseConfigured()) {
+      throw new Error('Chưa cấu hình Firebase');
+    }
+    await deleteDoc(doc(this.firestore, 'products', id));
+  }
+
+  private toFirestorePayload(data: Omit<Product, 'id'>) {
+    const payload: Omit<Product, 'id'> = {
+      name: data.name,
+      brand: data.brand,
+      category: data.category,
+      price: data.price,
+      image: data.image,
+      specs: data.specs,
+      description: data.description,
+      rating: data.rating,
+      reviewCount: data.reviewCount,
+      stock: data.stock,
+    };
+    if (data.originalPrice != null) payload.originalPrice = data.originalPrice;
+    if (data.imagePath) payload.imagePath = data.imagePath;
+    if (data.badge?.trim()) payload.badge = data.badge.trim();
+    return payload;
   }
 }

@@ -7,19 +7,19 @@
         <span>🛒</span>
         <h2>Giỏ hàng trống</h2>
         <p>Hãy thêm sản phẩm yêu thích vào giỏ hàng nhé!</p>
-        <a routerLink="/san-pham" class="btn btn--primary btn--lg">Tiếp tục mua sắm</a>
+        <a routerLink="/" class="btn btn--primary btn--lg">Tiếp tục mua sắm</a>
       </div>
     } @else {
       <div class="cart-layout">
         <div class="cart-items">
           @for (item of cart.cartItems(); track item.product.id) {
             <div class="cart-item">
-              <a [routerLink]="['/san-pham', item.product.id]" class="cart-item__image">
+              <a [routerLink]="['/chi-tiet', item.product.id]" class="cart-item__image">
                 <img [src]="item.product.image" [alt]="item.product.name" />
               </a>
               <div class="cart-item__info">
                 <span class="brand">{{ item.product.brand }}</span>
-                <a [routerLink]="['/san-pham', item.product.id]" class="name">{{ item.product.name }}</a>
+                <a [routerLink]="['/chi-tiet', item.product.id]" class="name">{{ item.product.name }}</a>
                 <span class="price">{{ formatPrice(item.product.price) }}</span>
               </div>
               <div class="cart-item__qty">
@@ -55,16 +55,62 @@
             <span>Tổng cộng</span>
             <span>{{ formatPrice(cart.totalPrice()) }}</span>
           </div>
-          <button
-            class="btn btn--primary btn--block btn--lg"
-            (click)="checkout()"
-            [disabled]="checkoutLoading"
-          >
-            {{ checkoutLoading ? 'Đang xử lý...' : 'Đặt hàng' }}
-          </button>
-          <button class="btn btn--outline btn--block" (click)="cart.clearCart()">
-            Xóa giỏ hàng
-          </button>
+
+          @if (!showCheckoutForm()) {
+            <button
+              type="button"
+              class="btn btn--primary btn--block btn--lg"
+              (click)="startCheckout()"
+            >
+              Đặt hàng
+            </button>
+          } @else {
+            <div class="checkout-form">
+              <h4>Thông tin giao hàng</h4>
+
+              @if (checkoutError()) {
+                <div class="checkout-form__error">{{ checkoutError() }}</div>
+              }
+
+              <label>
+                Họ và tên *
+                <input type="text" [(ngModel)]="customerName" name="customerName" placeholder="Nguyễn Văn A" />
+              </label>
+
+              <label>
+                Số điện thoại *
+                <input type="tel" [(ngModel)]="customerPhone" name="customerPhone" placeholder="0901234567" />
+              </label>
+
+              <label>
+                Địa chỉ giao hàng *
+                <textarea
+                  [(ngModel)]="customerAddress"
+                  name="customerAddress"
+                  rows="3"
+                  placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"
+                ></textarea>
+              </label>
+
+              <button
+                type="button"
+                class="btn btn--primary btn--block btn--lg"
+                (click)="confirmCheckout()"
+                [disabled]="checkoutLoading()"
+              >
+                {{ checkoutLoading() ? 'Đang xử lý...' : 'Xác nhận đặt hàng' }}
+              </button>
+              <button type="button" class="btn btn--outline btn--block" (click)="cancelCheckout()">
+                Quay lại
+              </button>
+            </div>
+          }
+
+          @if (!showCheckoutForm()) {
+            <button class="btn btn--outline btn--block" (click)="cart.clearCart()">
+              Xóa giỏ hàng
+            </button>
+          }
         </aside>
       </div>
     }

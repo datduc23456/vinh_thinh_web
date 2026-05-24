@@ -151,3 +151,27 @@
 .product-card__body > .btn {
   flex-shrink: 0;
 }
+
+@media (max-width: 480px) {
+  .product-card__body {
+    padding: 1rem;
+  }
+
+  .product-card__name {
+    min-height: auto;
+    font-size: 0.95rem;
+  }
+
+  .product-card__specs {
+    min-height: auto;
+  }
+
+  .product-card__price .price {
+    font-size: 1rem;
+  }
+
+  .product-card__body > .btn {
+    min-height: 44px;
+    width: 100%;
+  }
+}

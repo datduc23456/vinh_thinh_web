@@ -1,0 +1,32 @@
+<div class="admin-toolbar">
+  <div class="admin-toolbar__top">
+    <div class="admin-toolbar__brand">
+      <div class="admin-toolbar__icon" aria-hidden="true">⚙️</div>
+      <div class="admin-toolbar__titles">
+        <span class="admin-toolbar__label">Bảng quản trị</span>
+        <h1>{{ title() }}</h1>
+        @if (description()) {
+          <p>{{ description() }}</p>
+        }
+      </div>
+    </div>
+    <div class="admin-toolbar__actions">
+      <ng-content select="[actions]" />
+    </div>
+  </div>
+
+  <nav class="admin-toolbar__nav" aria-label="Menu admin">
+    <a routerLink="/admin/san-pham" routerLinkActive="active">
+      <span class="nav-icon" aria-hidden="true">📦</span>
+      Sản phẩm
+    </a>
+    <a routerLink="/admin/don-hang" routerLinkActive="active">
+      <span class="nav-icon" aria-hidden="true">📋</span>
+      Đơn hàng
+    </a>
+    <a routerLink="/admin/cau-hinh" routerLinkActive="active">
+      <span class="nav-icon" aria-hidden="true">🏪</span>
+      Thông tin cửa hàng
+    </a>
+  </nav>
+</div>

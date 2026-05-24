@@ -1,0 +1,137 @@
+@use '../admin-shared';
+
+.settings-form {
+  max-width: 560px;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.settings-form__section {
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.35rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+
+      &:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+  }
+}
+
+.settings-form__hint {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.logo-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.logo-upload__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 72px;
+  padding: 0.5rem;
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.logo-upload__placeholder {
+  font-size: 2rem;
+  opacity: 0.6;
+}
+
+.logo-upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.logo-upload__pick {
+  cursor: pointer;
+  margin: 0;
+}
+
+.btn--danger-text {
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.5);
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+  }
+}
+
+.settings-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .settings-form {
+    padding: 1.25rem;
+  }
+
+  .settings-form__actions {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+      min-height: 44px;
+    }
+  }
+
+  .settings-form label input,
+  .settings-form label textarea {
+    font-size: 16px;
+  }
+}

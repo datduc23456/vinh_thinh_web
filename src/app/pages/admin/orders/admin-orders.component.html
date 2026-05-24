@@ -1,0 +1,81 @@
+<div class="admin-page">
+  <div class="container">
+    <app-admin-toolbar
+      title="Quản lý đơn hàng"
+      [description]="orders().length + ' đơn hàng trên Firestore'"
+    >
+      <ng-container actions>
+        <button type="button" class="btn btn--outline" (click)="logout()">Đăng xuất</button>
+        <a routerLink="/" class="btn btn--outline">Về cửa hàng</a>
+      </ng-container>
+    </app-admin-toolbar>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th class="col-stt">STT</th>
+            <th>Khách hàng</th>
+            <th>SĐT</th>
+            <th>Địa chỉ</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Thời gian</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders(); track order.id; let i = $index) {
+            <tr>
+              <td class="col-stt">{{ i + 1 }}</td>
+              <td>
+                <strong>{{ order.customer.name }}</strong>
+              </td>
+              <td>{{ order.customer.phone }}</td>
+              <td class="order-address-cell">{{ order.customer.address }}</td>
+              <td class="order-total">{{ formatPrice(order.total) }}</td>
+              <td>
+                <span class="status-badge" [class.status-badge--pending]="order.status === 'pending'">
+                  {{ statusLabels[order.status] }}
+                </span>
+              </td>
+              <td class="order-date">{{ formatDate(order.createdAt) }}</td>
+              <td>
+                <button type="button" class="btn btn--sm" (click)="toggleDetail(order.id)">
+                  {{ expandedOrderId() === order.id ? 'Ẩn' : 'Chi tiết' }}
+                </button>
+              </td>
+            </tr>
+            @if (expandedOrderId() === order.id) {
+              <tr class="order-detail-row">
+                <td colspan="8">
+                  <div class="order-detail">
+                    <h4>Sản phẩm trong đơn</h4>
+                    <ul class="order-items">
+                      @for (item of order.items; track item.productId) {
+                        <li>
+                          <img [src]="item.image" [alt]="item.name" />
+                          <div>
+                            <strong class="order-items__name">{{ item.name }}</strong>
+                            <span class="order-items__meta">{{ item.quantity }} × {{ formatPrice(item.price) }}</span>
+                          </div>
+                          <span class="order-items__subtotal">
+                            {{ formatPrice(item.price * item.quantity) }}
+                          </span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @empty {
+            <tr>
+              <td colspan="8" class="admin-table__empty">Chưa có đơn hàng nào</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

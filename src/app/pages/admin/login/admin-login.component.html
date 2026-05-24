@@ -1,0 +1,23 @@
+<div class="admin-login">
+  <form class="admin-login__card" (ngSubmit)="onSubmit()">
+    <h1>Admin</h1>
+    <p>Quản lý sản phẩm Vĩnh Thịnh</p>
+
+    @if (error()) {
+    <div class="admin-login__error">{{ error() }}</div>
+    }
+
+    <label>
+      Tên đăng nhập
+      <input type="text" [(ngModel)]="username" name="username" required autocomplete="username" />
+    </label>
+
+    <label>
+      Mật khẩu
+      <input type="password" [(ngModel)]="password" name="password" required autocomplete="current-password" />
+    </label>
+
+    <button type="submit" class="btn btn--primary btn--block btn--lg">Đăng nhập</button>
+    <a routerLink="/" class="admin-login__back">← Về trang chủ</a>
+  </form>
+</div>

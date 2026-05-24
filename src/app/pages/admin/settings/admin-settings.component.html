@@ -1,0 +1,99 @@
+<div class="admin-page">
+  <div class="container">
+    <app-admin-toolbar
+      title="Thông tin cửa hàng"
+      description="Tên, logo, mô tả và liên hệ hiển thị trên website"
+    >
+      <ng-container actions>
+        <button type="button" class="btn btn--outline" (click)="logout()">Đăng xuất</button>
+        <a routerLink="/" class="btn btn--outline">Về cửa hàng</a>
+      </ng-container>
+    </app-admin-toolbar>
+
+    @if (message()) {
+      <div class="alert alert--success">{{ message() }}</div>
+    }
+    @if (error()) {
+      <div class="alert alert--error">{{ error() }}</div>
+    }
+
+    <form class="settings-form" (ngSubmit)="onSubmit()">
+      <section class="settings-form__section">
+        <h2>Logo cửa hàng</h2>
+        <p class="settings-form__hint">Ảnh hiển thị trên header và footer (PNG, JPG, WEBP — tối đa 2MB)</p>
+        <div class="logo-upload">
+          <div class="logo-upload__preview">
+            @if (logoDisplayUrl) {
+              <img [src]="logoDisplayUrl" alt="Xem trước logo" />
+            } @else {
+              <span class="logo-upload__placeholder">💻</span>
+            }
+          </div>
+          <div class="logo-upload__actions">
+            <label class="btn btn--outline logo-upload__pick">
+              Chọn ảnh logo
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onLogoSelected($event)"
+                [disabled]="saving()"
+                hidden
+              />
+            </label>
+            @if (logoDisplayUrl) {
+              <button type="button" class="btn btn--outline btn--danger-text" (click)="clearLogo()" [disabled]="saving()">
+                Xóa logo
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-form__section">
+        <h2>Thương hiệu (footer)</h2>
+        <label>
+          Tên công ty
+          <input type="text" [(ngModel)]="form.companyName" name="companyName" required />
+        </label>
+        <label>
+          Mô tả ngắn
+          <textarea
+            [(ngModel)]="form.description"
+            name="description"
+            rows="3"
+            placeholder="Mô tả hiển thị dưới logo ở footer"
+          ></textarea>
+        </label>
+      </section>
+
+      <section class="settings-form__section">
+        <h2>Liên hệ (footer)</h2>
+        <label>
+          Địa chỉ
+          <input type="text" [(ngModel)]="form.address" name="address" />
+        </label>
+        <label>
+          Số điện thoại
+          <input type="tel" [(ngModel)]="form.phone" name="phone" />
+        </label>
+        <label>
+          Email
+          <input type="email" [(ngModel)]="form.email" name="email" />
+        </label>
+        <label>
+          Giờ làm việc
+          <input type="text" [(ngModel)]="form.hours" name="hours" />
+        </label>
+      </section>
+
+      <div class="settings-form__actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving()">
+          {{ saving() ? 'Đang lưu...' : 'Lưu thay đổi' }}
+        </button>
+        <button type="button" class="btn btn--outline" (click)="resetForm()" [disabled]="saving()">
+          Hoàn tác
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

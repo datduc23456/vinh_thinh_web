@@ -12,10 +12,10 @@
     "firebase:init": "firebase init",
     "firebase:seed": "node scripts/seed-firestore.mjs",
     "firebase:seed:rules": "firebase deploy --only firestore:rules --project default --force --config firebase.seed.json",
-    "firebase:rules": "firebase deploy --only firestore:rules,storage:rules",
+    "firebase:rules": "npx firebase deploy --only firestore:rules,storage",
     "firebase:deploy": "npm run build:prod && firebase deploy",
     "firebase:deploy:hosting": "npm run build:prod && firebase deploy --only hosting",
-    "firebase:deploy:all": "npm run build:prod && firebase deploy --only hosting,firestore:rules,storage:rules"
+    "firebase:deploy:all": "npm run build:prod && npx firebase deploy --only hosting,firestore:rules,storage"
   },
   "private": true,
   "dependencies": {

@@ -1,59 +1,59 @@
-# WebBanHang
+# Vĩnh Thịnh — Web bán hàng máy tính
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.7.
+Website bán laptop, PC, màn hình và phụ kiện kèm trang quản trị admin. Stack: **Angular 19**, **Firebase** (Firestore, Storage, Hosting).
 
-## Development server
-
-To start a local development server, run:
+## Chạy nhanh
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Mở http://localhost:4200
 
-## Code scaffolding
+## Tài liệu hướng dẫn sử dụng
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+📖 **[Hướng dẫn sử dụng website & admin](docs/HUONG_DAN_SU_DUNG.md)** — dành cho nhân viên / quản lý cửa hàng (tiếng Việt).
+
+Nội dung gồm:
+
+- Cách mua hàng, giỏ hàng, đặt hàng (khách)
+- Đăng nhập admin, quản lý sản phẩm, đơn hàng, logo & liên hệ
+- Deploy Firebase, xử lý lỗi thường gặp
+
+## Admin (tóm tắt)
+
+| | |
+|--|--|
+| URL | `/admin/login` |
+| Tài khoản | `vinh-thinh-web` |
+| Mật khẩu | `vinhthinh@2026` |
+
+## Firebase
 
 ```bash
-ng generate component component-name
+npm run firebase:rules          # Deploy Firestore + Storage rules
+npm run firebase:deploy:all     # Build + deploy hosting + rules
+npm run firebase:seed           # Nạp sản phẩm mẫu
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Project: **vinh-thinh-web**
+
+## Cấu trúc chính
+
+```
+src/app/
+  pages/          # Trang chủ, chi tiết, giỏ hàng, admin
+  components/     # Header, footer, product-card, ...
+  services/       # Product, cart, order, auth, settings, storage
+docs/
+  HUONG_DAN_SU_DUNG.md
+```
+
+## Build production
 
 ```bash
-ng generate --help
+npm run build:prod
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Output: `dist/web_ban_hang/browser`

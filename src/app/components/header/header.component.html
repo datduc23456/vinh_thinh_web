@@ -1,8 +1,8 @@
 <header class="header">
   <div class="container header__inner">
     <a routerLink="/" class="logo">
-      <span class="logo__icon">💻</span>
-      <span class="logo__text">Vĩnh Thịnh</span>
+      <app-store-logo />
+      <span class="logo__text">{{ settings().companyName }}</span>
     </a>
 
     <form class="search" (ngSubmit)="onSearch()">
@@ -11,13 +11,13 @@
       <button type="submit" aria-label="Tìm kiếm">🔍</button>
     </form>
 
-    <nav class="nav" [class.nav--open]="menuOpen">
+    <!-- <nav class="nav" [class.nav--open]="menuOpen">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Trang chủ</a>
-      <a routerLink="/san-pham" routerLinkActive="active">Sản phẩm</a>
-      <a routerLink="/san-pham" [queryParams]="{ category: 'laptop' }">Laptop</a>
-      <a routerLink="/san-pham" [queryParams]="{ category: 'desktop' }">PC</a>
-      <a routerLink="/san-pham" [queryParams]="{ category: 'monitor' }">Màn hình</a>
-    </nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Sản phẩm</a>
+      <a routerLink="/" [queryParams]="{ category: 'laptop' }">Laptop</a>
+      <a routerLink="/" [queryParams]="{ category: 'desktop' }">PC</a>
+      <a routerLink="/" [queryParams]="{ category: 'monitor' }">Màn hình</a>
+    </nav> -->
 
     <div class="header__actions">
       <a routerLink="/gio-hang" class="cart-btn" aria-label="Giỏ hàng">

@@ -1,47 +1,41 @@
 <footer class="footer">
-  <div class="container footer__grid">
+  <div class="footer__glow" aria-hidden="true"></div>
+
+  <div class="container footer__main">
     <div class="footer__brand">
-      <a routerLink="/" class="logo">
-        <span class="logo__icon">💻</span>
-        <span class="logo__text">Vĩnh Thịnh</span>
+      <a routerLink="/" class="footer__logo">
+        <app-store-logo size="lg" />
+        <span class="footer__logo-text">{{ settings().companyName }}</span>
       </a>
-      <p>Cửa hàng máy tính uy tín — Laptop, PC, màn hình và phụ kiện chính hãng với giá tốt nhất.</p>
+      <p class="footer__tagline">{{ settings().description }}</p>
     </div>
 
-    <div>
-      <h4>Danh mục</h4>
-      <ul>
-        <li><a routerLink="/san-pham" [queryParams]="{ category: 'laptop' }">Laptop</a></li>
-        <li><a routerLink="/san-pham" [queryParams]="{ category: 'desktop' }">PC Desktop</a></li>
-        <li><a routerLink="/san-pham" [queryParams]="{ category: 'monitor' }">Màn hình</a></li>
-        <li><a routerLink="/san-pham" [queryParams]="{ category: 'accessory' }">Phụ kiện</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h4>Hỗ trợ</h4>
-      <ul>
-        <li><a href="#">Chính sách bảo hành</a></li>
-        <li><a href="#">Hướng dẫn mua hàng</a></li>
-        <li><a href="#">Thanh toán & giao hàng</a></li>
-        <li><a href="#">Liên hệ</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h4>Liên hệ</h4>
-      <ul class="contact">
-        <li>📍 123 Nguyễn Văn Linh, Q.7, TP.HCM</li>
-        <li>📞 1900 1234</li>
-        <li>✉️ support&#64;techstore.vn</li>
-        <li>🕐 8:00 - 21:00 hàng ngày</li>
+    <div class="footer__contact-card">
+      <h4 class="footer__contact-title">Liên hệ</h4>
+      <ul class="footer__contact-list">
+        <li>
+          <span class="footer__contact-icon" aria-hidden="true">📍</span>
+          <span>{{ settings().address }}</span>
+        </li>
+        <li>
+          <span class="footer__contact-icon" aria-hidden="true">📞</span>
+          <a [href]="phoneHref(settings().phone)">{{ settings().phone }}</a>
+        </li>
+        <li>
+          <span class="footer__contact-icon" aria-hidden="true">✉️</span>
+          <a [href]="'mailto:' + settings().email">{{ settings().email }}</a>
+        </li>
+        <li>
+          <span class="footer__contact-icon" aria-hidden="true">🕐</span>
+          <span>{{ settings().hours }}</span>
+        </li>
       </ul>
     </div>
   </div>
 
   <div class="footer__bottom">
-    <div class="container">
-      <p>© {{ year }} TechStore. Demo website bán hàng máy tính.</p>
+    <div class="container footer__bottom-inner">
+      <p>© {{ year }} {{ settings().companyName }}. Tất cả quyền được bảo lưu.</p>
     </div>
   </div>
 </footer>

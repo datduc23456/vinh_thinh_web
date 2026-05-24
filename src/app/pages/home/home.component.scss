@@ -6,3 +6,14 @@
     font-size: 1.75rem;
   }
 }
+
+@media (max-width: 768px) {
+  .home-products {
+    padding-block: 1.5rem 2.5rem;
+
+    .section__title {
+      margin-bottom: 1.25rem;
+      font-size: 1.35rem;
+    }
+  }
+}

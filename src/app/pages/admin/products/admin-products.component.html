@@ -1,0 +1,155 @@
+<div class="admin-page">
+  <div class="container">
+    <app-admin-toolbar title="Quản lý sản phẩm" [description]="products().length + ' sản phẩm'">
+      <ng-container actions>
+        <button type="button" class="btn btn--primary" (click)="openCreate()">+ Thêm sản phẩm</button>
+        <button type="button" class="btn btn--outline" (click)="logout()">Đăng xuất</button>
+        <a routerLink="/" class="btn btn--outline">Về cửa hàng</a>
+      </ng-container>
+    </app-admin-toolbar>
+
+    @if (message()) {
+    <div class="alert alert--success">{{ message() }}</div>
+    }
+    @if (error() && !formMode()) {
+    <div class="alert alert--error">{{ error() }}</div>
+    }
+
+    <div class="admin-layout">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên</th>
+              <th>Hãng</th>
+              <th>Danh mục</th>
+              <th>Giá</th>
+              <th>Tồn</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of products(); track p.id) {
+            <tr>
+              <td>
+                <img [src]="p.image" [alt]="p.name" class="admin-table__thumb" />
+              </td>
+              <td>
+                <strong>{{ p.name }}</strong>
+                <span class="admin-table__id">ID: {{ p.id }}</span>
+              </td>
+              <td>{{ p.brand }}</td>
+              <td>{{ categoryLabels[p.category] }}</td>
+              <td>{{ formatPrice(p.price) }}</td>
+              <td>{{ p.stock }}</td>
+              <td class="admin-table__actions">
+                <button type="button" class="btn btn--sm" (click)="openEdit(p)">Sửa</button>
+                <button type="button" class="btn btn--sm btn--danger" (click)="remove(p)">Xóa</button>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="7" class="admin-table__empty">Chưa có sản phẩm trên database</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (formMode()) {
+      <aside class="admin-form-panel">
+        <div class="admin-form-panel__header">
+          <h2>{{ formMode() === 'create' ? 'Thêm sản phẩm' : 'Sửa sản phẩm' }}</h2>
+          <button type="button" class="admin-form-panel__close" (click)="closeForm()">✕</button>
+        </div>
+
+        @if (error()) {
+        <div class="alert alert--error">{{ error() }}</div>
+        }
+
+        <form class="admin-form" (ngSubmit)="save()">
+          @if (formMode() === 'create') {
+          <label>
+            ID (để trống = tự sinh)
+            <input type="text" [(ngModel)]="form.customId" name="customId" placeholder="vd: 13" />
+          </label>
+          }
+
+          <label>
+            Tên sản phẩm *
+            <input type="text" [(ngModel)]="form.name" name="name" required />
+          </label>
+
+          <label>
+            Hãng *
+            <input type="text" [(ngModel)]="form.brand" name="brand" required />
+          </label>
+
+          <label>
+            Danh mục
+            <select [(ngModel)]="form.category" name="category">
+              @for (cat of categories; track cat) {
+              <option [value]="cat">{{ categoryLabels[cat] }}</option>
+              }
+            </select>
+          </label>
+
+          <div class="admin-form__row">
+            <label>
+              Giá (VND) *
+              <input type="number" [(ngModel)]="form.price" name="price" min="0" required />
+            </label>
+            <label>
+              Giá gốc
+              <input type="number" [(ngModel)]="form.originalPrice" name="originalPrice" min="0" />
+            </label>
+          </div>
+
+          <label>
+            URL ảnh *
+            <input type="url" [(ngModel)]="form.image" name="image" required />
+          </label>
+
+          <label>
+            Thông số (mỗi dòng một mục) *
+            <textarea [(ngModel)]="form.specsText" name="specsText" rows="4" required></textarea>
+          </label>
+
+          <label>
+            Mô tả *
+            <textarea [(ngModel)]="form.description" name="description" rows="3" required></textarea>
+          </label>
+
+          <div class="admin-form__row">
+            <label>
+              Đánh giá
+              <input type="number" [(ngModel)]="form.rating" name="rating" min="0" max="5" step="0.1" />
+            </label>
+            <label>
+              Số đánh giá
+              <input type="number" [(ngModel)]="form.reviewCount" name="reviewCount" min="0" />
+            </label>
+            <label>
+              Tồn kho
+              <input type="number" [(ngModel)]="form.stock" name="stock" min="0" />
+            </label>
+          </div>
+
+          <label>
+            Nhãn (badge)
+            <input type="text" [(ngModel)]="form.badge" name="badge" placeholder="Bán chạy, Hot..." />
+          </label>
+
+          <div class="admin-form__actions">
+            <button type="submit" class="btn btn--primary" [disabled]="saving()">
+              {{ saving() ? 'Đang lưu...' : 'Lưu' }}
+            </button>
+            <button type="button" class="btn btn--outline" (click)="closeForm()">Hủy</button>
+          </div>
+        </form>
+      </aside>
+      }
+    </div>
+  </div>
+</div>

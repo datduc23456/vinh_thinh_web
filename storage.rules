@@ -7,5 +7,11 @@ service firebase.storage {
       allow write: if request.resource.size < 5 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
     }
+
+    // Logo & file cấu hình cửa hàng (admin demo — cho phép ghi công khai)
+    match /settings/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.resource.size < 5 * 1024 * 1024;
+    }
   }
 }

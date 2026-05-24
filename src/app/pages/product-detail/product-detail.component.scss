@@ -204,9 +204,56 @@
 @media (max-width: 768px) {
   .detail-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .breadcrumb {
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .detail-info h1 {
+    font-size: 1.4rem;
+  }
+
+  .price-block .price {
+    font-size: 1.6rem;
+  }
+
+  .meta {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .specs {
     grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    .qty {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-page {
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  .detail-image .badge {
+    top: 10px;
+    left: 10px;
+    font-size: 0.75rem;
   }
 }
